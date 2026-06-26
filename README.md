@@ -13,17 +13,25 @@ A single self-contained shell script that reports a host's full specs — CPU, m
 
 ## Run on a remote server
 
-Without copying anything to the box:
-
-```bash
-ssh user@host 'bash -s' < serverspecs.sh
-```
-
-Or copy it once and keep it there:
+Copy it once and keep it there:
 
 ```bash
 scp serverspecs.sh user@host:
 ssh user@host 'bash serverspecs.sh'
+```
+
+## Run straight from GitHub (nothing local)
+
+Pipe the script's raw text from the repo into a remote shell — no clone, no `scp`, nothing stored on the box:
+
+```bash
+ssh user@host 'bash -s' < <(curl -fsSL https://raw.githubusercontent.com/Gandalf-Le-Dev/serverspecs/main/serverspecs.sh)
+```
+
+Pass flags after `-s`:
+
+```bash
+ssh user@host 'bash -s -- --json' < <(curl -fsSL https://raw.githubusercontent.com/Gandalf-Le-Dev/serverspecs/main/serverspecs.sh)
 ```
 
 ## What it reports
